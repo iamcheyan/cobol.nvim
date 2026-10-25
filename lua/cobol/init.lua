@@ -1306,6 +1306,19 @@ function M.setup(opts)
     end,
   })
 
+  vim.api.nvim_create_autocmd({ "BufLeave", "WinLeave" }, {
+    group = group,
+    callback = function(ev)
+      local win_id = vim.api.nvim_get_current_win()
+      if not win_id or not vim.api.nvim_win_is_valid(win_id) then
+        return
+      end
+      if is_cobol_buf(ev.buf) then
+        clear_matches(win_id)
+      end
+    end,
+  })
+
   vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
     group = group,
     callback = function(ev)
